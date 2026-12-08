@@ -1,6 +1,7 @@
 #include "btree.h"
 #include <iostream>
 #include <string>
+#include <chrono>
 
 int main(){
     BTree* tree = btree_open("db.dat","meta.dat");
@@ -10,9 +11,21 @@ int main(){
         std::cout<< "> ";
         std::cin>>command;
         if(command == "INSERT"){
-            int key,value;
-            std::cin>>key>>value;
-            insert(tree,key,value);
+            int key, value;
+            std::cin >> key >> value;
+
+            auto start = std::chrono::high_resolution_clock::now();
+
+            insert(tree, key, value);
+
+            auto end = std::chrono::high_resolution_clock::now();
+
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(
+                end - start
+            );
+
+            std::cout << "Inserted key: " << key
+                    << " | Time: " << duration.count() << " us\n";
         }
         else if(command == "GET"){
             int key;
